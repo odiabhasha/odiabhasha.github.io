@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — PocketFlow</title>
+  <meta name="description" content="Privacy Policy for PocketFlow — an offline-first personal productivity, expense tracking, study, and document vault app." />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-soft: #ccfbf1;
+      --primary-ink: #115e59;
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --surface-subtle: #f1f3f6;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --border: #e5e7eb;
+      --radius: 16px;
+      --shadow: 0 1px 3px rgba(17, 24, 39, 0.06), 0 8px 24px rgba(17, 24, 39, 0.04);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --primary: #2dd4bf;
+        --primary-soft: #115e59;
+        --primary-ink: #ccfbf1;
+        --bg: #0f141a;
+        --surface: #151a22;
+        --surface-subtle: #1c232d;
+        --text: #f3f4f6;
+        --text-muted: #9ca3af;
+        --border: #26303d;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.28), 0 8px 24px rgba(0, 0, 0, 0.22);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    header.hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .meta {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .summary-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .summary-card strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .summary-card span {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    main {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    section {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:first-child {
+      padding-top: 4px;
+    }
+
+    section:last-child {
+      padding-bottom: 4px;
+      border-bottom: none;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--text-muted);
+    }
+
+    ul, ol {
+      margin: 0 0 12px;
+      padding-left: 22px;
+      color: var(--text-muted);
+    }
+
+    li {
+      margin-bottom: 7px;
+    }
+
+    li strong {
+      color: var(--text);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface-subtle);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--text);
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .callout {
+      background: var(--surface-subtle);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0;
+    }
+
+    .callout p:last-child {
+      margin-bottom: 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--text);
+      font-weight: 600;
+      background: var(--surface-subtle);
+    }
+
+    td {
+      color: var(--text-muted);
+    }
+
+    footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      header.hero, main {
+        padding: 22px 18px;
+      }
+
+      th, td {
+        padding: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <span class="badge">Privacy Policy</span>
+      <h1>PocketFlow Privacy Policy</h1>
+      <p class="meta">
+        <strong>Effective Date:</strong> December 17, 2026 &nbsp;&middot;&nbsp;
+        <strong>App Package / Bundle ID:</strong> <code>com.padhy.apps.pocketflow</code>
+      </p>
+
+      <div class="summary-grid">
+        <div class="summary-card">
+          <strong>Offline-First by Design</strong>
+          <span>Your tasks, expenses, study records, and scanned documents stay locally on your device.</span>
+        </div>
+        <div class="summary-card">
+          <strong>Zero Developer Servers</strong>
+          <span>We do not operate backend servers, user accounts, ads, or analytics trackers.</span>
+        </div>
+        <div class="summary-card">
+          <strong>Optional Private Cloud Sync</strong>
+          <span>If enabled, backups sync directly to your own hidden Google Drive AppData folder.</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="overview">
+        <h2>1. Overview</h2>
+        <p>
+          PocketFlow ("we", "our", or "the App") is a personal productivity application for managing to-do tasks,
+          study sessions, personal expenses, and scanned documents on Android and iOS. Your privacy is foundational
+          to PocketFlow: all core features work completely offline without requiring registration or sign-in.
+        </p>
+        <p>
+          We do <strong>not</strong> collect, sell, rent, or transmit your personal data to any developer-owned
+          servers, advertising networks, data brokers, or third-party analytics services.
+        </p>
+      </section>
+
+      <section id="data-stored-locally">
+        <h2>2. Data Stored Locally on Your Device</h2>
+        <p>
+          All information you create or import in PocketFlow is stored locally in the app's private storage on your
+          device:
+        </p>
+        <ul>
+          <li><strong>Tasks &amp; Study Data:</strong> Task lists, tasks, subtasks, reminders, focus sessions, subjects, chapters, and topics.</li>
+          <li><strong>Expense &amp; Budget Data:</strong> Accounts, categories, budgets, recurring bills, transactions, and optional receipt photos.</li>
+          <li><strong>Documents &amp; Signatures:</strong> Document folders, scanned document pages, PDFs, OCR text extracted on-device, document expiry dates, and saved handwritten signatures.</li>
+          <li><strong>Preferences &amp; Security Settings:</strong> Theme, currency, lock timeout, PIN hash/biometric lock configuration, and app preferences.</li>
+        </ul>
+        <p>
+          Sensitive credentials (such as App Lock secrets and optional Google OAuth tokens) are stored using
+          platform-secured storage (<strong>Android Keystore AES-256-GCM</strong> on Android and <strong>Apple Keychain</strong> on iOS).
+        </p>
+      </section>
+
+      <section id="google-drive-sync">
+        <h2>3. Optional Google Drive Backup &amp; Sync</h2>
+        <p>
+          PocketFlow offers an <strong>optional</strong> Google Drive backup and cross-device sync feature inside
+          <em>Settings</em>. This feature is turned off by default. If you choose to connect your Google Account,
+          PocketFlow uses OAuth 2.0 with PKCE to request only the following non-sensitive scopes:
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Google OAuth Scope</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>.../auth/drive.appdata</code></td>
+              <td>Reads, creates, updates, and deletes PocketFlow's own backup and sync files inside Google Drive's private, hidden <code>appDataFolder</code>. PocketFlow <strong>cannot</strong> see, list, read, or modify any other files in your Google Drive.</td>
+            </tr>
+            <tr>
+              <td><code>openid</code> &amp; <code>.../auth/userinfo.email</code></td>
+              <td>Retrieves your Google account identifier and primary email address solely to bind synced records on-device and display which Google account is currently connected in Settings.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>What Is Backed Up When You Enable Google Drive Sync</h3>
+        <p>
+          When enabled, your PocketFlow data is transmitted directly from your device to your own Google Drive
+          <code>appDataFolder</code> over HTTPS/TLS, including:
+        </p>
+        <ul>
+          <li>Compressed JSON delta files (<code>manifest.json</code>, <code>core_metadata.json.gz</code>, and monthly <code>records_YYYY_MM.json.gz</code> partitions) containing your tasks, study data, expenses, document metadata, and preferences.</li>
+          <li>Binary attachments: expense receipt images, saved signatures, scanned document PDFs, and scanned page images (respecting your optional <em>Wi-Fi Only Binary Sync</em> setting).</li>
+        </ul>
+
+        <div class="callout">
+          <p>
+            <strong>Google API Services User Data Policy (Limited Use Disclosure):</strong>
+            PocketFlow's use and transfer to any other app of information received from Google APIs strictly adheres
+            to the
+            <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">
+              Google API Services User Data Policy
+            </a>, including the Limited Use requirements. PocketFlow never transfers Google user data to third
+            parties, never uses it for advertising, and never uses it to train generalized AI or machine learning models.
+            The developer has zero access to the files stored in your Google Drive.
+          </p>
+        </div>
+      </section>
+
+      <section id="local-backups">
+        <h2>4. Manual Encrypted Local Backups</h2>
+        <p>
+          You may optionally export or restore an encrypted backup archive (<code>.pocketflow</code>) protected with
+          a passphrase you choose using <strong>AES-256-GCM</strong> encryption with PBKDF2 key derivation. You
+          control where you save or share exported backup files. Because PocketFlow never stores your backup
+          passphrase, we cannot recover forgotten passphrases.
+        </p>
+      </section>
+
+      <section id="permissions">
+        <h2>5. Device Permissions &amp; On-Device Processing</h2>
+        <p>
+          PocketFlow requests permissions only when needed for features you choose to use. All scanning, OCR, QR
+          parsing, and alert detection run <strong>100% on your device</strong>:
+        </p>
+        <ul>
+          <li><strong>Camera (Android &amp; iOS):</strong> Used only when you actively scan documents, receipts, handwritten signatures, or QR codes.</li>
+          <li><strong>Photos / File Picker (Android &amp; iOS):</strong> Used only when you explicitly pick an image/PDF to import or save an exported document or QR code to your device.</li>
+          <li><strong>Biometrics / Face ID / Touch ID:</strong> Used strictly on-device via system APIs to unlock PocketFlow, Expenses, or locked documents when App Lock is enabled. PocketFlow never accesses or stores raw biometric data.</li>
+          <li><strong>Notifications:</strong> Used to deliver local task reminders, focus timer alerts, and document expiry notifications.</li>
+          <li><strong>Motion / Accelerometer (Android Camera Capture):</strong> Used strictly on-device while scanning documents to display a top-down camera alignment level.</li>
+          <li><strong>Notification Access (Optional, Android Only):</strong> If you explicitly opt in to automatic expense detection on Android, PocketFlow inspects payment notifications solely from banking, UPI, and wallet apps you explicitly select to draft local expense entries. Messaging apps (such as SMS, WhatsApp, and Telegram) are strictly excluded. Raw notification text is processed exclusively on-device and is never uploaded or shared.</li>
+          <li><strong>Internet &amp; Network State:</strong> Used solely when you explicitly connect and run optional Google Drive Backup &amp; Sync (and to honor your Wi-Fi-only binary sync preference).</li>
+        </ul>
+      </section>
+
+      <section id="third-party">
+        <h2>6. Third-Party Services, Analytics &amp; Advertising</h2>
+        <p>
+          PocketFlow does <strong>not</strong> include third-party advertising SDKs, behavioral analytics, crash
+          telemetry trackers, or cross-app tracking.
+        </p>
+        <p>
+          The only external network service PocketFlow communicates with is <strong>Google OAuth 2.0 and the Google
+          Drive API</strong>, and only if you voluntarily connect Google Drive sync. Your use of Google Drive is
+          governed by the
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
+        </p>
+      </section>
+
+      <section id="data-deletion">
+        <h2>7. Data Retention, Deletion &amp; Revoking Access</h2>
+        <p>
+          Because PocketFlow does not maintain developer-side accounts or servers, you have complete, immediate
+          control over deleting all of your data:
+        </p>
+        <h3>A. Delete Local Device Data</h3>
+        <ul>
+          <li>Delete individual tasks, expenses, documents, or attachments directly inside PocketFlow, or clear app storage / uninstall PocketFlow from your device.</li>
+        </ul>
+        <h3>B. Disconnect &amp; Delete Google Drive Cloud Backup (In-App)</h3>
+        <ul>
+          <li>Open PocketFlow &rarr; <strong>Settings</strong> &rarr; <strong>Google Drive Backup &amp; Sync</strong> &rarr; tap <strong>Disconnect</strong> &rarr; choose <strong>Disconnect &amp; Delete Drive AppData</strong>.</li>
+          <li>This permanently deletes all PocketFlow files in your Google Drive <code>appDataFolder</code>, revokes PocketFlow's OAuth token, and removes local tokens from your device.</li>
+        </ul>
+        <h3>C. Revoke Access or Delete Cloud Backup Outside the App</h3>
+        <ul>
+          <li><strong>Revoke Google Account access:</strong> Visit <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a>, select <strong>PocketFlow</strong>, and click <strong>Delete all connections you have with PocketFlow</strong>.</li>
+          <li><strong>Delete hidden Drive AppData:</strong> Visit <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer">drive.google.com</a> (desktop view) &rarr; <strong>Settings</strong> &rarr; <strong>Manage apps</strong> &rarr; find <strong>PocketFlow</strong> &rarr; <strong>Options</strong> &rarr; <strong>Delete hidden app data</strong>.</li>
+        </ul>
+      </section>
+
+      <section id="security">
+        <h2>8. Data Security</h2>
+        <ul>
+          <li>All optional Google OAuth and Google Drive traffic is encrypted in transit using HTTPS/TLS.</li>
+          <li>OAuth access and refresh tokens are encrypted at rest using Android Keystore (AES-256-GCM) or Apple Keychain and are redacted from diagnostic error messages.</li>
+          <li>On iOS, downloaded sync cache files are excluded from iCloud Backup (<code>NSURLIsExcludedFromBackupKey</code>) to avoid unintended duplication.</li>
+          <li>Optional in-app PIN / biometric locking and privacy screen blur protect sensitive screens while multitasking.</li>
+        </ul>
+      </section>
+
+      <section id="children">
+        <h2>9. Children's Privacy</h2>
+        <p>
+          PocketFlow is a general-audience personal productivity app and is not directed to children under the age
+          of 13 (or the minimum age required in your jurisdiction). We do not knowingly collect personal information
+          from children.
+        </p>
+      </section>
+
+      <section id="changes">
+        <h2>10. Changes to This Privacy Policy</h2>
+        <p>
+          We may update this Privacy Policy from time to time to reflect app improvements or legal and platform
+          requirements. Any updates will be posted on this page with a revised <strong>Effective Date</strong> at
+          the top.
+        </p>
+      </section>
+
+      <section id="contact">
+        <h2>11. Contact Us</h2>
+        <p>
+          If you have any questions, concerns, or requests regarding this Privacy Policy or PocketFlow's privacy
+          practices, please contact the developer:
+        </p>
+        <ul>
+          <li><strong>Developer:</strong> Priyabrat Padhy</li>
+          <li><strong>Email:</strong> <a href="mailto:hellomoapp@gmail.com">support@pocketflow.app</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      &copy; 2026 PocketFlow. All rights reserved.
+    </footer>
+  </div>
+</body>
+</html>
