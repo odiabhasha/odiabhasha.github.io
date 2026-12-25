@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Odia Sathi (ଓଡ଼ିଆ ସାଥୀ)</title>
+  <meta name="description" content="Privacy Policy for Odia Sathi (ଓଡ଼ିଆ ସାଥୀ) — an offline-first Odia & Hindu devotional companion with Pathani Samanta Panjika, Smart Sankalpa, Puja Vidhis, Shloka Library, and Japa Mala." />
+  <style>
+    :root {
+      --primary: #b45309;
+      --primary-soft: #fef3c7;
+      --primary-ink: #78350f;
+      --bg: #fffdf8;
+      --surface: #ffffff;
+      --surface-subtle: #faf5eb;
+      --text: #1c1917;
+      --text-muted: #57534e;
+      --border: #ecdcc6;
+      --radius: 16px;
+      --shadow: 0 1px 3px rgba(120, 53, 15, 0.06), 0 8px 24px rgba(120, 53, 15, 0.05);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --primary: #f59e0b;
+        --primary-soft: #451a03;
+        --primary-ink: #fde68a;
+        --bg: #120f0d;
+        --surface: #1b1613;
+        --surface-subtle: #241e19;
+        --text: #f5f5f4;
+        --text-muted: #a8a29e;
+        --border: #382e26;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.28);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Noto Sans Oriya", Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    header.hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .meta {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .summary-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .summary-card strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .summary-card span {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    main.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+    }
+
+    section + section {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.22rem;
+      color: var(--primary);
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      margin: 16px 0 8px;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul {
+      margin: 0 0 12px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    code {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--primary-ink);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.88em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .odia-box {
+      background: var(--surface-subtle);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-top: 8px;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 18px 14px 48px;
+      }
+      header.hero,
+      main.card {
+        padding: 22px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <span class="badge">Offline-First &bull; Zero Tracking</span>
+      <h1>Privacy Policy &mdash; Odia Sathi (ଓଡ଼ିଆ ସାଥୀ)</h1>
+      <p class="meta">
+        <strong>Effective Date:</strong> December 25, 2026 &nbsp;&bull;&nbsp;
+        <strong>Package / Bundle ID:</strong> <code>com.padhy.apps.multidictionary</code> &nbsp;&bull;&nbsp;
+        <strong>Developer:</strong> Priyabrat Padhy
+      </p>
+
+      <div class="summary-grid">
+        <div class="summary-card">
+          <strong>Zero Data Collection</strong>
+          <span>No accounts, no login, no ads, no analytics, and no personal data sent to any server.</span>
+        </div>
+        <div class="summary-card">
+          <strong>100% On-Device Storage</strong>
+          <span>Your Gotra, Sankalpa profile, bookmarks, playlists, and Japa counts stay strictly on your device.</span>
+        </div>
+        <div class="summary-card">
+          <strong>Store-Hosted Content Pack</strong>
+          <span>Static devotional texts (~528 KB) are delivered once via Google Play / Apple App Store; offline thereafter.</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="card">
+      <section id="overview">
+        <h2>1. Offline-First &amp; Zero Data Collection</h2>
+        <p>
+          <strong>Odia Sathi (ଓଡ଼ିଆ ସାଥୀ)</strong> is built as an offline-first devotional companion for Odia &amp;
+          Sanatan Dharma daily worship, Pathani Samanta Panjika reference, Smart Sankalpa, guided Puja Vidhis,
+          Shloka reading, and Japa Mala practice.
+        </p>
+        <ul>
+          <li><strong>We do NOT collect, transmit, sell, or share any personal data.</strong></li>
+          <li><strong>No user account, login, email, or phone number</strong> is required to use any feature.</li>
+          <li><strong>No third-party advertising SDKs, analytics, or behavioral tracking</strong> are included.</li>
+          <li><strong>No GPS or location permission</strong> is requested.</li>
+        </ul>
+      </section>
+
+      <section id="content-delivery">
+        <h2>2. Store-Hosted Content Delivery (PAD &amp; iOS ODR)</h2>
+        <p>
+          To keep the initial app install lightweight, Odia Sathi's static devotional data pack (Pathani Samanta
+          Panjika overrides, 12 Puja Vidhis, Sankalpa templates, and 80 curated Shlokas; ~528 KB total) is hosted
+          and delivered directly by the official app stores:
+        </p>
+        <ul>
+          <li><strong>Android:</strong> Delivered via <strong>Google Play Asset Delivery</strong> (<code>fast-follow</code> asset pack).</li>
+          <li><strong>iOS:</strong> Delivered via <strong>Apple On-Demand Resources</strong> (prefetched tag).</li>
+        </ul>
+        <p>
+          This one-time download happens directly through Google Play or the Apple App Store &mdash; no developer
+          server is contacted and no personal data is transmitted. Once downloaded, the entire app works
+          <strong>100% offline</strong>.
+        </p>
+      </section>
+
+      <section id="local-storage">
+        <h2>3. Data Stored Strictly on Your Device</h2>
+        <p>
+          All preferences and devotional records are stored locally inside private app storage
+          (<code>AndroidX DataStore</code>) on your device and never leave your device to our servers:
+        </p>
+        <ul>
+          <li>Display preferences: theme mode (Sattvic Light / Pothi Sepia / Temple Night), script preference (Odia / Devanagari / IAST), and font scale.</li>
+          <li>Selected Panjika city and coordinates chosen manually from built-in presets.</li>
+          <li>Optional Yajamana / family profile (Name, Gotra, City) entered by you to auto-fill Sankalpa Vakya.</li>
+          <li>Bookmarked Shlokas, custom Puja Playlists, Japa Mala counts, custom Mantras, and Sadhana streaks.</li>
+          <li>Local reminder toggles and daily reminder time preferences.</li>
+        </ul>
+      </section>
+
+      <section id="permissions">
+        <h2>4. Permissions &amp; Platform Capabilities Used</h2>
+        <ul>
+          <li>
+            <strong>Notifications (<code>POST_NOTIFICATIONS</code> on Android 13+ / User Notifications on iOS, optional):</strong>
+            Used exclusively to display local, offline reminders you opt into (Ekadashi, Purnima/Amavasya,
+            Sankranti, Sri Mandir Besha, and Daily Puja). Reminders are scheduled on-device &mdash; no push
+            notification servers or device tokens are used. If declined, all other features work without restriction.
+          </li>
+          <li>
+            <strong><code>RECEIVE_BOOT_COMPLETED</code> (Android, local only):</strong>
+            Used exclusively to restore your opted-in offline Panjika and Daily Puja reminders and refresh
+            Home Screen Widgets after a device restart or timezone change.
+          </li>
+          <li>
+            <strong>Home Screen Widgets &amp; Sharing:</strong>
+            Optional Home Screen Widgets read Panjika and Shloka data directly from local offline storage.
+            When you tap Share on a Shloka or Sankalpa, the text is handed directly to your device's system
+            share sheet for the destination app you choose.
+          </li>
+        </ul>
+      </section>
+
+      <section id="control-deletion">
+        <h2>5. Your Controls &amp; Data Deletion</h2>
+        <p>
+          Because we do not store any data on remote servers, you have full, immediate control over your data:
+        </p>
+        <ul>
+          <li><strong>Edit or clear profile/preferences:</strong> Update or clear your Sankalpa profile, bookmarks, playlists, or reminder toggles anytime inside the app.</li>
+          <li><strong>Disable notifications:</strong> Turn off reminders in the app's Sadhana / Settings tab or revoke notification permission in your device Settings.</li>
+          <li><strong>Delete all stored data:</strong> Clear the app's storage in your device settings or uninstall Odia Sathi.</li>
+        </ul>
+      </section>
+
+      <section id="children">
+        <h2>6. Children's Privacy</h2>
+        <p>
+          Odia Sathi is suitable for devotees of all ages. Because we do not collect any personal information
+          from any user, we do not knowingly collect personal information from children under 13 (or the
+          applicable age of digital consent in your jurisdiction).
+        </p>
+      </section>
+
+      <section id="odia-summary">
+        <h2>7. ଗୋପନୀୟତା ନୀତି (Odia Summary)</h2>
+        <div class="odia-box">
+          <p style="margin-bottom: 0;">
+            <strong>ଓଡ଼ିଆ ସାଥୀ</strong> ଏକ ଅଫଲାଇନ୍-ପ୍ରଥମ ଆଧ୍ୟାତ୍ମିକ ଆପ୍। ଆପ୍ ଇନଷ୍ଟଲ୍ ହେବା ପରେ କେବଳ
+            ପଞ୍ଜିକା, ପୂଜା ବିଧି ଓ ଶ୍ଳୋକ ଫାଇଲ୍ (ପ୍ରାୟ ୫୨୮ KB) ଗୁଗୁଲ୍ ପ୍ଲେ / ଆପଲ୍ ଆପ୍ ଷ୍ଟୋର୍ ମାଧ୍ୟମରେ
+            ଥରେ ଡାଉନଲୋଡ୍ ହୁଏ — ଏହାପରେ ଆପ୍ ସମ୍ପୂର୍ଣ୍ଣ ଅଫଲାଇନ୍ ଚାଲେ। ଆପଣଙ୍କର ନାମ, ଗୋତ୍ର, ଜପ ସଂଖ୍ୟା,
+            ପ୍ଲେଲିଷ୍ଟ୍ କିମ୍ବା କୌଣସି ବ୍ୟକ୍ତିଗତ ତଥ୍ୟ କୌଣସି ସର୍ଭର୍‌କୁ ପଠାଯାଏ ନାହିଁ — ସମସ୍ତ ତଥ୍ୟ କେବଳ
+            ଆପଣଙ୍କ ଫୋନ୍‌ରେ ସୁରକ୍ଷିତ ରହେ।
+          </p>
+        </div>
+      </section>
+
+      <section id="changes">
+        <h2>8. Changes to This Privacy Policy</h2>
+        <p>
+          We may update this Privacy Policy from time to time if app functionality or store requirements change.
+          Any updates will be posted on this page with a revised <strong>Effective Date</strong> at the top.
+        </p>
+      </section>
+
+      <section id="contact">
+        <h2>9. Contact Us</h2>
+        <p>
+          If you have any questions regarding this Privacy Policy or Panjika/Shloka text corrections, please
+          contact the developer:
+        </p>
+        <ul>
+          <li><strong>Developer:</strong> Priyabrat Padhy</li>
+          <li><strong>App:</strong> Odia Sathi (ଓଡ଼ିଆ ସାଥୀ) &mdash; <code>com.padhy.apps.multidictionary</code></li>
+          <li><strong>Email:</strong> <a href="mailto:hellomoapp@gmail.com">hellomoapp@gmail.com</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      &copy; 2026 Odia Sathi (ଓଡ଼ିଆ ସାଥୀ) &mdash; Priyabrat Padhy. All rights reserved.
+    </footer>
+  </div>
+</body>
+</html>
