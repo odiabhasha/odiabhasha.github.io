@@ -1,1 +1,1276 @@
-Hello
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoAppDesign — Mobile App Studio | Android &amp; iOS Apps</title>
+  <meta name="description" content="MoAppDesign is an independent mobile app studio building fast, privacy-first, offline-capable Android and iOS apps including ShapeArt: AI Collage &amp; Editor, Odia Sathi, PocketFlow, Live with Gita, and offline Indian language dictionaries." />
+  <link rel="canonical" href="https://moappdesign.com/" />
+
+  <!-- Open Graph / Social Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MoAppDesign" />
+  <meta property="og:title" content="MoAppDesign — Mobile App Studio" />
+  <meta property="og:description" content="Independent mobile app studio crafting privacy-first, offline-capable Android and iOS apps: ShapeArt AI Photo Studio, Odia Sathi, PocketFlow, Live with Gita, and Offline Language Dictionaries." />
+  <meta property="og:url" content="https://moappdesign.com/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="MoAppDesign — Mobile App Studio" />
+  <meta name="twitter:description" content="Privacy-first, offline-capable Android &amp; iOS apps by MoAppDesign." />
+
+  <!-- Inline SVG Favicon (no external asset dependencies) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f35c8'/%3E%3Cpath d='M16 44V20h6.5l9.5 14 9.5-14H48v24h-6.5V30.5L34 41h-4l-7.5-10.5V44H16z' fill='%23ffffff'/%3E%3C/svg%3E" />
+
+  <style>
+    :root {
+      --bg: #f8f7fc;
+      --surface: #ffffff;
+      --surface-muted: #f2effa;
+      --border: #e3ddf2;
+      --border-strong: #cfc6e8;
+      --text: #161326;
+      --text-secondary: #4c4660;
+      --accent: #4f35c8;
+      --accent-hover: #3c24a8;
+      --accent-soft: #ece7ff;
+      --btn-bg: #4f35c8;
+      --btn-hover: #3c24a8;
+      --btn-text: #ffffff;
+      --ok-bg: #ecfdf5;
+      --ok-border: #a7f3d0;
+      --ok-text: #065f46;
+      --shadow-sm: 0 1px 2px rgba(22, 19, 38, 0.05);
+      --shadow-md: 0 8px 24px rgba(34, 24, 78, 0.06);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c0e16;
+        --surface: #151824;
+        --surface-muted: #1c2030;
+        --border: #2a3047;
+        --border-strong: #3b4363;
+        --text: #f4f2fb;
+        --text-secondary: #b7b3cc;
+        --accent: #a78bfa;
+        --accent-hover: #c4b5fd;
+        --accent-soft: #241f42;
+        --btn-bg: #5b3fd9;
+        --btn-hover: #4f35c8;
+        --btn-text: #ffffff;
+        --ok-bg: #0d2a22;
+        --ok-border: #1b5e4b;
+        --ok-text: #6ee7b7;
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+        --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      padding: 10px 16px;
+      z-index: 100;
+      font-weight: 600;
+    }
+
+    .skip-link:focus {
+      left: 12px;
+      top: 12px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav-links .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .nav-links .nav-cta:hover {
+      background: var(--btn-hover);
+      color: var(--btn-text);
+      text-decoration: none;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 56px 0 40px;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 44px 40px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 4.2vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .hero-lead {
+      margin: 0 0 28px;
+      max-width: 68ch;
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.2;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border: 1px solid transparent;
+    }
+
+    .btn-primary:hover {
+      background: var(--btn-hover);
+      color: var(--btn-text);
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background: var(--surface-muted);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.87rem;
+      border-radius: 10px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .pillar {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .pillar strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .pillar p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* Section Headings */
+    section.section {
+      padding: 36px 0;
+    }
+
+    .section-header {
+      margin-bottom: 24px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .section-header h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 2.8vw, 2rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .section-header p {
+      margin: 0;
+      max-width: 66ch;
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    /* Flagship App Spotlight */
+    .spotlight-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .spotlight-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .app-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .app-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .app-icon-flagship {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border-color: transparent;
+    }
+
+    .app-title {
+      margin: 0 0 2px;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .app-subtitle {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .pill-ok {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-text);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .app-desc {
+      margin: 0 0 16px;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    .feature-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 20px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .feature-tags li {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .inline-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* Apps Grid */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .app-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .app-card-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .app-card .app-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+    }
+
+    .app-card h3 {
+      margin: 0;
+      font-size: 1.06rem;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    .app-category {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .app-card p {
+      margin: 0 0 16px;
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+      flex-grow: 1;
+    }
+
+    .app-card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .subsection-title {
+      margin: 32px 0 14px;
+      font-size: 1.15rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    /* Privacy & Legal Hub Table */
+    .legal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    thead th {
+      background: var(--surface-muted);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .app-name-cell {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .app-meta-sub {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84em;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: var(--text);
+    }
+
+    .muted-dash {
+      color: var(--text-secondary);
+    }
+
+    /* Support & Contact */
+    .support-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 20px;
+    }
+
+    .support-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .support-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+
+    .support-card p {
+      margin: 0 0 14px;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .support-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .support-list li {
+      margin-bottom: 8px;
+    }
+
+    .support-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .email-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin: 18px 0 14px;
+    }
+
+    .email-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+    }
+
+    .email-address {
+      font-size: 1.05rem;
+      font-weight: 700;
+      word-break: break-all;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 40px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 28px 0 36px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .apps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+      .support-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 28px 0 24px;
+      }
+      .hero-card {
+        padding: 26px 20px;
+      }
+      .spotlight-card {
+        padding: 22px 18px;
+      }
+      .apps-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        gap: 12px;
+      }
+      th,
+      td {
+        padding: 12px 14px;
+      }
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19V5l8 8 8-8v14" />
+          </svg>
+        </span>
+        <span>MoAppDesign</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#apps">Apps</a>
+        <a href="#legal">Privacy &amp; Legal</a>
+        <a href="#support">Support</a>
+        <a class="nav-cta" href="https://play.google.com/store/apps/dev?id=6642440902293581273" target="_blank" rel="noopener noreferrer">
+          Google Play
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section id="top" class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <span class="badge">MoAppDesign &middot; Mobile App Studio</span>
+          <h1>Thoughtful, privacy-first apps built for everyday life.</h1>
+          <p class="hero-lead">
+            MoAppDesign is an independent mobile software studio creating fast, reliable, and offline-capable Android and iOS applications—spanning on-device AI photo editing, Indian language reference dictionaries, devotional companions, and personal productivity tools.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://play.google.com/store/apps/dev?id=6642440902293581273" target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.609 1.814L13.792 12 3.61 22.186a1.5 1.5 0 0 1-.61-1.209V3.023c0-.49.236-.93.609-1.209zm11.242 11.242l2.742 2.742-11.298 6.42 8.556-9.162zm3.896-1.922c.78.443.78 1.289 0 1.732l-1.956 1.112L14.85 12l1.94-1.978 1.957 1.112zM6.295 1.782l11.298 6.42-2.742 2.742-8.556-9.162z"/>
+              </svg>
+              View Developer Page on Google Play
+            </a>
+            <a class="btn btn-secondary" href="#apps">Explore Our Apps</a>
+            <a class="btn btn-secondary" href="#legal">Privacy &amp; Legal Hub</a>
+          </div>
+
+          <div class="pillars">
+            <div class="pillar">
+              <strong>On-Device &amp; Offline-First</strong>
+              <p>Core tools—including AI photo cutouts, dictionaries, scripture readers, and personal organizers—run locally without requiring constant internet access.</p>
+            </div>
+            <div class="pillar">
+              <strong>Privacy by Architecture</strong>
+              <p>No mandatory accounts, no unnecessary storage permissions, and transparent documentation for every app we publish.</p>
+            </div>
+            <div class="pillar">
+              <strong>Built for Speed &amp; Clarity</strong>
+              <p>Clean Material-inspired interfaces tuned for phones and tablets with responsive performance and direct developer support.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Apps -->
+    <section id="apps" class="section" aria-labelledby="apps-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Portfolio</span>
+          <h2 id="apps-heading">Featured Apps</h2>
+          <p>Explore our published mobile applications across creative AI photography, devotional study, personal productivity, and offline regional language learning.</p>
+        </div>
+
+        <!-- Flagship App: ShapeArt -->
+        <article class="spotlight-card">
+          <div class="spotlight-top">
+            <div class="app-identity">
+              <div class="app-icon app-icon-flagship" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="4" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <path d="M21 15l-5-5L5 21" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="app-title">ShapeArt: AI Collage &amp; Editor</h3>
+                <p class="app-subtitle">Android Photo Studio &middot; <code>com.moapptech.shapecollage</code></p>
+              </div>
+            </div>
+            <span class="pill-ok">100% On-Device AI &middot; Zero Storage Permissions</span>
+          </div>
+
+          <p class="app-desc">
+            A modern Android photo studio combining Shape Studio, Collage Studio, PIP Studio, and on-device AI editing tools. Create clean geometric cutouts, 3D Pop-Out portraits, bokeh effects, custom stickers, and smart color palettes—all processed strictly on your device using Android's permission-free System Photo Picker so your photos never leave your phone.
+          </p>
+
+          <ul class="feature-tags" aria-label="ShapeArt highlights">
+            <li>Shape &amp; Collage Studio</li>
+            <li>PIP Studio</li>
+            <li>On-Device Background Cutout</li>
+            <li>3D Pop-Out &amp; Portrait Bokeh</li>
+            <li>Photo-to-Sticker</li>
+            <li>Face-Aware Auto-Framing</li>
+          </ul>
+
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=com.moapptech.shapecollage" target="_blank" rel="noopener noreferrer">
+              Get ShapeArt on Google Play
+            </a>
+            <a class="inline-link" href="shape_art_privacy_policy.html">Privacy Policy</a>
+            <a class="inline-link" href="shape_art_terms_of_service.html">Terms of Service</a>
+          </div>
+        </article>
+
+        <!-- Lifestyle, Devotional & Productivity Apps -->
+        <h3 class="subsection-title">Productivity, Reading &amp; Devotional Apps</h3>
+        <div class="apps-grid">
+          <article class="app-card">
+            <div class="app-card-head">
+              <div class="app-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 3" />
+                </svg>
+              </div>
+              <div>
+                <h3>Odia Sathi (ଓଡ଼ିଆ ସାଥୀ)</h3>
+                <span class="app-category">Devotional &middot; Offline-First</span>
+              </div>
+            </div>
+            <p>
+              An offline-first Odia &amp; Sanatan Dharma devotional companion featuring Pathani Samanta Panjika reference, Smart Sankalpa, guided Puja Vidhis, curated Shlokas, and Japa Mala practice—with zero tracking and 100% on-device storage.
+            </p>
+            <div class="app-card-links">
+              <a href="odia_sathi_privacy_policy.html">Privacy Policy</a>
+              <a href="odia_sathi_terms_of_service.html">Terms of Service</a>
+            </div>
+          </article>
+
+          <article class="app-card">
+            <div class="app-card-head">
+              <div class="app-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4" />
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                </svg>
+              </div>
+              <div>
+                <h3>PocketFlow</h3>
+                <span class="app-category">Productivity &middot; Android &amp; iOS</span>
+              </div>
+            </div>
+            <p>
+              An offline-first personal organizer for managing to-do tasks, study sessions, personal expenses, and scanned documents. Built with zero developer servers, zero ads, and optional private backup to your own Google Drive AppData folder.
+            </p>
+            <div class="app-card-links">
+              <a href="pocket_flow_privacy_policy.html">Privacy Policy</a>
+            </div>
+          </article>
+
+          <article class="app-card">
+            <div class="app-card-head">
+              <div class="app-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                </svg>
+              </div>
+              <div>
+                <h3>Live with Gita</h3>
+                <span class="app-category">Books &amp; Reference &middot; Ad-Free</span>
+              </div>
+            </div>
+            <p>
+              An offline-first, ad-free Bhagavad Gita reader for Android and iOS featuring verse bookmarks, reading progress tracking, personal notes, and optional local daily reminders—with zero data collection.
+            </p>
+            <div class="app-card-links">
+              <a href="gita_app_privacy_policy.html">Privacy Policy</a>
+              <a href="gita_app_terms_of_service.html">Terms of Service</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Offline Dictionary Suite -->
+        <h3 class="subsection-title">Offline Indian Language Dictionaries</h3>
+        <div class="apps-grid">
+          <article class="app-card">
+            <div class="app-card-head">
+              <div class="app-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 8l6 6" />
+                  <path d="M4 14l6-6 2-3" />
+                  <path d="M2 5h12" />
+                  <path d="M7 2h1" />
+                  <path d="M22 22l-5-10-5 10" />
+                  <path d="M14 18h6" />
+                </svg>
+              </div>
+              <div>
+                <h3>Odia Dictionary - Offline</h3>
+                <span class="app-category">Language &middot; English &harr; Odia</span>
+              </div>
+            </div>
+            <p>
+              Fast offline English-Odia dictionary with bookmarks, study quizzes, on-device Camera OCR page scanner, voice search, and optional online lookups.
+            </p>
+            <div class="app-card-links">
+              <a href="com_pp_mo_od.html">Privacy Policy</a>
+              <a href="com_pp_mo_od_terms_of_service.html">Terms of Service</a>
+            </div>
+          </article>
+
+          <article class="app-card">
+            <div class="app-card-head">
+              <div class="app-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 8l6 6" />
+                  <path d="M4 14l6-6 2-3" />
+                  <path d="M2 5h12" />
+                  <path d="M7 2h1" />
+                  <path d="M22 22l-5-10-5 10" />
+                  <path d="M14 18h6" />
+                </svg>
+              </div>
+              <div>
+                <h3>Odia Dictionary - Offline (Edition)</h3>
+                <span class="app-category">Language &middot; Android &amp; iOS</span>
+              </div>
+            </div>
+            <p>
+              Cross-platform offline Odia dictionary edition (<code>com.appifiedtech.dictionary_beta</code>) with local learning progress, OCR text scanning, and Pro ad-free option.
+            </p>
+            <div class="app-card-links">
+              <a href="com_appifiedtech_dictionary_beta.html">Privacy Policy</a>
+              <a href="com_appifiedtech_dictionary_beta_terms_of_service.html">Terms of Service</a>
+            </div>
+          </article>
+
+          <article class="app-card">
+            <div class="app-card-head">
+              <div class="app-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                </svg>
+              </div>
+              <div>
+                <h3>Odia to Odia Dictionary</h3>
+                <span class="app-category">Language &middot; Odia Reference</span>
+              </div>
+            </div>
+            <p>
+              Dedicated offline Odia-to-Odia lexical reference featuring instant search, saved word bookmarks, study history, and vocabulary quizzes.
+            </p>
+            <div class="app-card-links">
+              <a href="com_odia_dictionary_app.html">Privacy Policy</a>
+              <a href="com_odia_dictionary_app_terms_of_service.html">Terms of Service</a>
+            </div>
+          </article>
+
+          <article class="app-card">
+            <div class="app-card-head">
+              <div class="app-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 8l6 6" />
+                  <path d="M4 14l6-6 2-3" />
+                  <path d="M2 5h12" />
+                  <path d="M7 2h1" />
+                  <path d="M22 22l-5-10-5 10" />
+                  <path d="M14 18h6" />
+                </svg>
+              </div>
+              <div>
+                <h3>English to Hindi Dictionary - Offline</h3>
+                <span class="app-category">Language &middot; English &harr; Hindi</span>
+              </div>
+            </div>
+            <p>
+              Offline English-Hindi dictionary for Android and iOS with grammar references, pronunciation guides, on-device OCR page scanner, and vocabulary quizzes.
+            </p>
+            <div class="app-card-links">
+              <a href="com_pp_mo_in.html">Privacy Policy</a>
+              <a href="com_pp_mo_in_terms_of_service.html">Terms of Service</a>
+            </div>
+          </article>
+
+          <article class="app-card">
+            <div class="app-card-head">
+              <div class="app-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 8l6 6" />
+                  <path d="M4 14l6-6 2-3" />
+                  <path d="M2 5h12" />
+                  <path d="M7 2h1" />
+                  <path d="M22 22l-5-10-5 10" />
+                  <path d="M14 18h6" />
+                </svg>
+              </div>
+              <div>
+                <h3>English to Malayalam Dictionary - Offline</h3>
+                <span class="app-category">Language &middot; English &harr; Malayalam</span>
+              </div>
+            </div>
+            <p>
+              Offline English-Malayalam dictionary for Android and iOS featuring instant word lookup, bookmarks, search history, voice search, and camera OCR.
+            </p>
+            <div class="app-card-links">
+              <a href="com_pp_mo_kl.html">Privacy Policy</a>
+              <a href="com_pp_mo_kl_terms_of_service.html">Terms of Service</a>
+            </div>
+          </article>
+
+          <article class="app-card">
+            <div class="app-card-head">
+              <div class="app-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 8l6 6" />
+                  <path d="M4 14l6-6 2-3" />
+                  <path d="M2 5h12" />
+                  <path d="M7 2h1" />
+                  <path d="M22 22l-5-10-5 10" />
+                  <path d="M14 18h6" />
+                </svg>
+              </div>
+              <div>
+                <h3>English to Marathi Dictionary - Offline</h3>
+                <span class="app-category">Language &middot; English &harr; Marathi</span>
+              </div>
+            </div>
+            <p>
+              Offline English-Marathi dictionary for Android and iOS with local bookmarks, quizzes, on-device OCR scanning, and optional online word examples.
+            </p>
+            <div class="app-card-links">
+              <a href="com_pp_mo_mh.html">Privacy Policy</a>
+              <a href="com_pp_mo_mh_terms_of_service.html">Terms of Service</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy & Legal Hub -->
+    <section id="legal" class="section" aria-labelledby="legal-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Transparency &amp; Compliance</span>
+          <h2 id="legal-heading">Privacy &amp; Legal Hub</h2>
+          <p>Direct access to the official Privacy Policy and Terms of Service for every MoAppDesign application hosted on <strong>moappdesign.com</strong>.</p>
+        </div>
+
+        <div class="legal-card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Application</th>
+                  <th scope="col">Package / Bundle ID</th>
+                  <th scope="col">Privacy Policy</th>
+                  <th scope="col">Terms of Service</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="app-name-cell">
+                    ShapeArt: AI Collage &amp; Editor
+                    <span class="app-meta-sub">Android Photo Studio</span>
+                  </td>
+                  <td><code>com.moapptech.shapecollage</code></td>
+                  <td><a href="shape_art_privacy_policy.html">Privacy Policy</a></td>
+                  <td><a href="shape_art_terms_of_service.html">Terms of Service</a></td>
+                </tr>
+                <tr>
+                  <td class="app-name-cell">
+                    Odia Sathi (ଓଡ଼ିଆ ସାଥୀ)
+                    <span class="app-meta-sub">Devotional Companion</span>
+                  </td>
+                  <td><code>com.padhy.app.odiasathi</code></td>
+                  <td><a href="odia_sathi_privacy_policy.html">Privacy Policy</a></td>
+                  <td><a href="odia_sathi_terms_of_service.html">Terms of Service</a></td>
+                </tr>
+                <tr>
+                  <td class="app-name-cell">
+                    PocketFlow
+                    <span class="app-meta-sub">Personal Productivity</span>
+                  </td>
+                  <td><code>com.padhy.apps.pocketflow</code></td>
+                  <td><a href="pocket_flow_privacy_policy.html">Privacy Policy</a></td>
+                  <td><span class="muted-dash" aria-label="Not applicable">&mdash;</span></td>
+                </tr>
+                <tr>
+                  <td class="app-name-cell">
+                    Live with Gita
+                    <span class="app-meta-sub">Offline Bhagavad Gita Reader</span>
+                  </td>
+                  <td><span class="muted-dash">Android &amp; iOS</span></td>
+                  <td><a href="gita_app_privacy_policy.html">Privacy Policy</a></td>
+                  <td><a href="gita_app_terms_of_service.html">Terms of Service</a></td>
+                </tr>
+                <tr>
+                  <td class="app-name-cell">
+                    Odia Dictionary - Offline
+                    <span class="app-meta-sub">English &harr; Odia</span>
+                  </td>
+                  <td><code>com.pp.mo.od</code></td>
+                  <td><a href="com_pp_mo_od.html">Privacy Policy</a></td>
+                  <td><a href="com_pp_mo_od_terms_of_service.html">Terms of Service</a></td>
+                </tr>
+                <tr>
+                  <td class="app-name-cell">
+                    Odia Dictionary - Offline (Edition)
+                    <span class="app-meta-sub">English &harr; Odia (Android &amp; iOS)</span>
+                  </td>
+                  <td><code>com.appifiedtech.dictionary_beta</code></td>
+                  <td><a href="com_appifiedtech_dictionary_beta.html">Privacy Policy</a></td>
+                  <td><a href="com_appifiedtech_dictionary_beta_terms_of_service.html">Terms of Service</a></td>
+                </tr>
+                <tr>
+                  <td class="app-name-cell">
+                    Odia to Odia Dictionary
+                    <span class="app-meta-sub">Odia Lexical Reference</span>
+                  </td>
+                  <td><code>com.odia.dictionary.app</code></td>
+                  <td><a href="com_odia_dictionary_app.html">Privacy Policy</a></td>
+                  <td><a href="com_odia_dictionary_app_terms_of_service.html">Terms of Service</a></td>
+                </tr>
+                <tr>
+                  <td class="app-name-cell">
+                    English to Hindi Dictionary - Offline
+                    <span class="app-meta-sub">Android &amp; iOS</span>
+                  </td>
+                  <td><code>com.pp.mo.in</code></td>
+                  <td><a href="com_pp_mo_in.html">Privacy Policy</a></td>
+                  <td><a href="com_pp_mo_in_terms_of_service.html">Terms of Service</a></td>
+                </tr>
+                <tr>
+                  <td class="app-name-cell">
+                    English to Malayalam Dictionary - Offline
+                    <span class="app-meta-sub">Android &amp; iOS</span>
+                  </td>
+                  <td><code>com.pp.mo.kl</code></td>
+                  <td><a href="com_pp_mo_kl.html">Privacy Policy</a></td>
+                  <td><a href="com_pp_mo_kl_terms_of_service.html">Terms of Service</a></td>
+                </tr>
+                <tr>
+                  <td class="app-name-cell">
+                    English to Marathi Dictionary - Offline
+                    <span class="app-meta-sub">Android &amp; iOS</span>
+                  </td>
+                  <td><code>com.pp.mo.mh</code></td>
+                  <td><a href="com_pp_mo_mh.html">Privacy Policy</a></td>
+                  <td><a href="com_pp_mo_mh_terms_of_service.html">Terms of Service</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support & Contact -->
+    <section id="support" class="section" aria-labelledby="support-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Help &amp; Inquiries</span>
+          <h2 id="support-heading">Support &amp; Contact</h2>
+          <p>Questions about an app, privacy request, bug report, or feedback? Reach our support team directly by email.</p>
+        </div>
+
+        <div class="support-grid">
+          <div class="support-card">
+            <h3>Official Developer Support</h3>
+            <p>
+              We handle user support, privacy inquiries, subscription or purchase questions, and technical troubleshooting directly from our developer mailbox. We typically respond within <strong>2&ndash;3 business days</strong>.
+            </p>
+            <div class="email-box">
+              <div>
+                <span class="email-label">Support Email</span>
+                <a class="email-address" href="mailto:hellomoapp@gmail.com">hellomoapp@gmail.com</a>
+              </div>
+              <a class="btn btn-primary btn-sm" href="mailto:hellomoapp@gmail.com?subject=MoAppDesign%20App%20Support">
+                Send Email
+              </a>
+            </div>
+            <p style="margin-bottom: 0; font-size: 0.88rem;">
+              You can also browse our official store listings on the
+              <a href="https://play.google.com/store/apps/dev?id=6642440902293581273" target="_blank" rel="noopener noreferrer">MoAppDesign Google Play Developer Page</a>.
+            </p>
+          </div>
+
+          <div class="support-card">
+            <h3>For Faster Assistance</h3>
+            <p>When emailing us about a technical issue or privacy request, please include:</p>
+            <ul class="support-list">
+              <li><strong>App Name &amp; Version:</strong> Which MoAppDesign app you are using (for example, ShapeArt or Odia Dictionary).</li>
+              <li><strong>Device &amp; OS:</strong> Your phone or tablet model and Android or iOS version.</li>
+              <li><strong>Summary:</strong> A brief description of your question, issue, or feature suggestion.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 MoAppDesign. All rights reserved.</div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="https://play.google.com/store/apps/dev?id=6642440902293581273" target="_blank" rel="noopener noreferrer">Google Play Store</a>
+        <a href="shape_art_privacy_policy.html">ShapeArt Privacy Policy</a>
+        <a href="#legal">All Privacy Policies</a>
+        <a href="mailto:hellomoapp@gmail.com">hellomoapp@gmail.com</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
